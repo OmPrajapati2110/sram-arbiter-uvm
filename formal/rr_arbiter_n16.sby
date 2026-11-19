@@ -1,0 +1,16 @@
+# Formal proof of rr_arbiter for N=16 (IC3/PDR, unbounded).
+# Run: sby -f formal/rr_arbiter_n16.sby
+[options]
+mode prove
+depth 20
+
+[engines]
+abc pdr
+
+[script]
+read -formal -DFORMAL rr_arbiter.sv
+chparam -set N 16 rr_arbiter
+prep -top rr_arbiter
+
+[files]
+../rtl/rr_arbiter.sv

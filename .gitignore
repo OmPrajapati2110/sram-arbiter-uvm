@@ -1,0 +1,13 @@
+sim_build/
+__pycache__/
+*.pyc
+results/runs/
+results/regression/*/runs/
+results/mutation/runs/
+results/code_coverage/*/runs/
+results/code_coverage/*/annotated/
+results/code_coverage/*/merged.dat
+formal/*/
+*.fst
+*.vcd
+.venv/

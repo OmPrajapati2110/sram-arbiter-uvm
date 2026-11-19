@@ -1,0 +1,16 @@
+# Non-vacuity check: every client can actually win while all request.
+# A proof is worthless if the assumptions make the interesting cases unreachable.
+[options]
+mode cover
+depth 12
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal -DFORMAL rr_arbiter.sv
+chparam -set N 4 rr_arbiter
+prep -top rr_arbiter
+
+[files]
+../rtl/rr_arbiter.sv

@@ -1,0 +1,16 @@
+# Formal proof of rr_arbiter for N=4 (k-induction).
+# Run: sby -f formal/rr_arbiter_n4.sby
+[options]
+mode prove
+depth 8
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal -DFORMAL rr_arbiter.sv
+chparam -set N 4 rr_arbiter
+prep -top rr_arbiter
+
+[files]
+../rtl/rr_arbiter.sv

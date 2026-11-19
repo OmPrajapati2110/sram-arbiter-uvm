@@ -1,0 +1,56 @@
+name: ci
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 7 * * *"        # nightly full regression
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: YosysHQ/setup-oss-cad-suite@v3   # Verilator, Yosys, SymbiYosys, solvers
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Lint
+        run: make lint
+      - name: Smoke regression
+        run: make smoke J=4
+      - name: Mutation testing (every injected bug must be caught)
+        run: make mutate
+      - name: Formal (arbiter proofs + mutant)
+        run: make formal
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-results
+          path: |
+            results/regression/smoke/summary.md
+            results/mutation/summary.md
+            results/regression/smoke/runs/**/sim.log
+
+  nightly:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Full regression
+        run: make regress SEEDS=100 J=4
+      - name: Code coverage
+        run: make cov CFG=4x4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nightly-results
+          path: |
+            results/regression/full/summary.md
+            results/regression/full/failures.txt
+            results/code_coverage/4x4/summary.md

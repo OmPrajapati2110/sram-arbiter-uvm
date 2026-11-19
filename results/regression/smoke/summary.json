@@ -1,0 +1,143 @@
+{
+ "results": [
+  {
+   "cfg": "2x2_xor",
+   "test": "T10_RandomTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.8,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/2x2_xor__T10_RandomTest__1",
+   "repro": "python3 scripts/sim.py --cfg 2x2_xor --test T10_RandomTest --seed 1"
+  },
+  {
+   "cfg": "2x2_xor",
+   "test": "T12_WarpConflictStudyTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.7,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/2x2_xor__T12_WarpConflictStudyTest__1",
+   "repro": "python3 scripts/sim.py --cfg 2x2_xor --test T12_WarpConflictStudyTest --seed 1"
+  },
+  {
+   "cfg": "4x4",
+   "test": "T10_RandomTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.8,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/4x4__T10_RandomTest__1",
+   "repro": "python3 scripts/sim.py --cfg 4x4 --test T10_RandomTest --seed 1"
+  },
+  {
+   "cfg": "4x4",
+   "test": "T11_StressTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.8,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/4x4__T11_StressTest__1",
+   "repro": "python3 scripts/sim.py --cfg 4x4 --test T11_StressTest --seed 1"
+  },
+  {
+   "cfg": "4x4",
+   "test": "T12_WarpConflictStudyTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.7,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/4x4__T12_WarpConflictStudyTest__1",
+   "repro": "python3 scripts/sim.py --cfg 4x4 --test T12_WarpConflictStudyTest --seed 1"
+  },
+  {
+   "cfg": "4x4",
+   "test": "T13_CoverageClosureTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.7,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/4x4__T13_CoverageClosureTest__1",
+   "repro": "python3 scripts/sim.py --cfg 4x4 --test T13_CoverageClosureTest --seed 1"
+  },
+  {
+   "cfg": "4x4",
+   "test": "T1_SmokeTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.7,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/4x4__T1_SmokeTest__1",
+   "repro": "python3 scripts/sim.py --cfg 4x4 --test T1_SmokeTest --seed 1"
+  },
+  {
+   "cfg": "4x4",
+   "test": "T2_ParallelBanksTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.7,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/4x4__T2_ParallelBanksTest__1",
+   "repro": "python3 scripts/sim.py --cfg 4x4 --test T2_ParallelBanksTest --seed 1"
+  },
+  {
+   "cfg": "4x4",
+   "test": "T3_SameBankConflictTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.7,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/4x4__T3_SameBankConflictTest__1",
+   "repro": "python3 scripts/sim.py --cfg 4x4 --test T3_SameBankConflictTest --seed 1"
+  },
+  {
+   "cfg": "4x4",
+   "test": "T4_RespStallTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.8,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/4x4__T4_RespStallTest__1",
+   "repro": "python3 scripts/sim.py --cfg 4x4 --test T4_RespStallTest --seed 1"
+  },
+  {
+   "cfg": "4x4",
+   "test": "T5_FairnessTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.8,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/4x4__T5_FairnessTest__1",
+   "repro": "python3 scripts/sim.py --cfg 4x4 --test T5_FairnessTest --seed 1"
+  },
+  {
+   "cfg": "4x4",
+   "test": "T6_ResetMidTrafficTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.8,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/4x4__T6_ResetMidTrafficTest__1",
+   "repro": "python3 scripts/sim.py --cfg 4x4 --test T6_ResetMidTrafficTest --seed 1"
+  },
+  {
+   "cfg": "4x4",
+   "test": "T7_HazardTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.8,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/4x4__T7_HazardTest__1",
+   "repro": "python3 scripts/sim.py --cfg 4x4 --test T7_HazardTest --seed 1"
+  },
+  {
+   "cfg": "4x4",
+   "test": "T8_AddrCornersTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.7,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/4x4__T8_AddrCornersTest__1",
+   "repro": "python3 scripts/sim.py --cfg 4x4 --test T8_AddrCornersTest --seed 1"
+  },
+  {
+   "cfg": "4x4",
+   "test": "T9_MappingAliasTest",
+   "seed": 1,
+   "ok": true,
+   "secs": 0.7,
+   "out": "/home/user/banked-scratchpad/results/regression/smoke/runs/4x4__T9_MappingAliasTest__1",
+   "repro": "python3 scripts/sim.py --cfg 4x4 --test T9_MappingAliasTest --seed 1"
+  }
+ ],
+ "coverage": {
+  "2x2_xor": 93.10344827586206,
+  "4x4": 100.0
+ }
+}
