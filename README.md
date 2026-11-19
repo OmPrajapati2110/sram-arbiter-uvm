@@ -35,7 +35,7 @@ Neither mapping wins everywhere.
 | `scripts/` | `sim.py` (one run), `regress.py`, `mutate.py`, `code_cov.py`, `cov_report.py`, `plot_study.py` |
 | `formal/` | SymbiYosys proofs of the arbiter, cover check, formal mutant |
 | `synth/` | Yosys arbiter area / depth scaling |
-| `docs/` | [spec](docs/spec.md), [verification plan](docs/verification_plan.md), [testbench architecture](docs/testbench_architecture.md), [bug log](docs/bug_log.md), [conflict study](docs/conflict_study.md), [interview guide](docs/interview_guide.md) |
+| `docs/` | [spec](docs/spec.md), [verification plan](docs/verification_plan.md), [testbench architecture](docs/testbench_architecture.md), [bug log](docs/bug_log.md), [conflict study](docs/conflict_study.md), [interview guide](docs/interview_guide.md), [run on Mac](docs/run_on_mac.md) |
 | `.github/workflows/ci.yml` | lint + smoke + mutation + formal on every push; full regression nightly |
 
 ## Quick start (macOS Apple Silicon or Linux)
