@@ -52,7 +52,8 @@ def main():
              "| Type | Covered | Total | % |", "|---|---|---|---|"]
     for typ, (h, t) in sorted(totals.items()):
         lines.append(f"| {typ} | {h} | {t} | {100.0 * h / t:.1f}% |")
-    lines += ["", "verilator_coverage summary:", "", "```", r.stdout.strip(), "```", "",
+    report = r.stdout.strip().replace(str(sim.ROOT) + "/", "")   # keep the summary free of local paths
+    lines += ["", "verilator_coverage summary:", "", "```", report, "```", "",
               f"Annotated sources: `{ann.relative_to(sim.ROOT)}` (lines marked `%` were never hit)."]
     (out / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
