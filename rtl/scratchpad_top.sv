@@ -70,7 +70,11 @@ module scratchpad_top #(
   assign can_accept = ~resp_valid | resp_ready;
 `endif
   // Nothing is accepted while reset is asserted (protects SRAM contents).
+`ifdef BUG_ACCEPT_IN_RESET
+  assign eligible   = req_valid & can_accept;                       // forgets the reset gate
+`else
   assign eligible   = req_valid & can_accept & {N_CLIENTS{rst_n}};
+`endif
 
   // ---------------------------------------------------------------------------
   // Per-bank arbitration
@@ -170,7 +174,11 @@ module scratchpad_top #(
       else                                           perf_accepts <= '1;
       if (any_conflict && perf_conflict_cycles != '1)
         perf_conflict_cycles <= perf_conflict_cycles + 1;
+`ifdef BUG_PERF_STALL
+      if (|resp_valid && perf_resp_stall_cycles != '1)                // also counts responses taken this cycle
+`else
       if (|(resp_valid & ~resp_ready) && perf_resp_stall_cycles != '1)
+`endif
         perf_resp_stall_cycles <= perf_resp_stall_cycles + 1;
     end
   end

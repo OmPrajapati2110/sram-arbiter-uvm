@@ -24,6 +24,7 @@ class CycleSample:
     resp_rdata: List[int]
     perf_accepts: int
     perf_conflict_cycles: int
+    perf_resp_stall_cycles: int
 
 
 class BusMonitor(uvm_monitor):
@@ -53,5 +54,6 @@ class BusMonitor(uvm_monitor):
                 resp_rdata=u(int(d.resp_rdata.value), n, c.data_w),
                 perf_accepts=int(d.perf_accepts.value),
                 perf_conflict_cycles=int(d.perf_conflict_cycles.value),
+                perf_resp_stall_cycles=int(d.perf_resp_stall_cycles.value),
             )
             self.ap.write(s)

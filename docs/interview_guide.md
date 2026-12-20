@@ -13,17 +13,20 @@ UVM-style testbench in pyuvm with a cycle-accurate reference model that predicts
 which client wins each bank every cycle, 11 SVA assertions bound to the design,
 and a functional coverage model I closed to 100% in all 9 configurations over
 1,520 seeded runs. I proved the arbiter's starvation freedom formally with
-SymbiYosys, and I showed the testbench works by injecting 7 bugs: all were
+SymbiYosys, and I showed the testbench works by injecting 9 bugs: all were
 caught. The first full regression also found a false failure that only showed
 up with 3 clients, and coverage holes at 32x32, which I closed with a targeted
 test."
 
 ## Questions you should expect, with the answer from this project
 
-1. **How do you know your testbench would catch a bug?** Mutation testing: 7
+1. **How do you know your testbench would catch a bug?** Mutation testing: 9
    injected bugs, all killed, and the table shows which checker caught each one.
    `BUG_ARB_SKIP` never corrupts data, so only the exact arbitration predictor
-   (`CHK_ARB`) and the starvation assertion catch it.
+   (`CHK_ARB`) and the starvation assertion catch it. The last two mutants came
+   from asking which checker no mutant needed: the stall counter was never
+   compared, and the reset-gate bug escaped because the mutation tests skipped
+   the reset test (bug log #8 and #9).
 2. **What does your scoreboard check?** Data (reads against the memory model,
    writes return 0), exact `req_ready` every cycle, 1-cycle latency, no spurious or
    lost responses, stability under stall, perf counters, empty at end of test.
@@ -44,7 +47,7 @@ test."
    and the bank always consumes a grant: one-hot grants, grant only to requesters,
    work conservation, and no client waits N or more cycles. It does not cover
    the top level or the SRAM. A cover run proves the assumptions are not vacuous,
-   and a mutant proves the properties can fail.
+   and three mutants (one per arbiter bug hook) prove the properties can fail.
 7. **Why is a constraint-random test reproducible?** Every run is
    `(config, test, seed)`; the regression prints a repro command per failure.
 8. **Walk me through a bug you found.** Use bug #4 in `bug_log.md`: symptom,

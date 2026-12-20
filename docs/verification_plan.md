@@ -31,7 +31,7 @@ per-configuration closure, mutation testing, and formal proof of the arbiter.
 | F9 | Data integrity, RAW/WAW/WAR (8) | `CHK_DATA` against the memory model | `hazard`, `access_cxbxop` | T7, T9, T10 |
 | F10 | Address mapping is a bijection (linear and XOR) | `CHK_DATA` in T9 (unique value per word) | `addr_corner`, `access_cxbxop` | T8, T9 |
 | F11 | Bank-conflict timing matches the analytical model | T12 self-check: measured cycles == model, every workload | 16 workloads x 2 mappings | T12 |
-| F12 | Performance counters | `CHK_PERF` every cycle | - | all |
+| F12 | Performance counters | `CHK_PERF` every cycle (all three counters) | - | all |
 
 ## 3. Tests
 
@@ -66,8 +66,8 @@ Code coverage: Verilator line, branch, toggle and user (cover) points.
 
 1. 100% functional coverage in **every** configuration (merged across seeds).
 2. Zero failures in the full regression (all configs, >= 100 seeds of T10 on small configs).
-3. 100% line coverage of RTL; every uncovered branch or toggle explained below.
-4. Every mutant killed; formal proofs pass and the formal mutant fails.
+3. Every RTL line and branch hit, except the waivers below; every uncovered toggle explained there too.
+4. Every mutant killed; formal proofs pass and every formal mutant fails.
 
 ## 6. Waivers
 
