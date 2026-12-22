@@ -19,7 +19,7 @@ import sim  # noqa: E402
 
 ROOT = sim.ROOT
 TESTS = ["T3_SameBankConflictTest", "T4_RespStallTest", "T5_FairnessTest",
-         "T9_MappingAliasTest", "T10_RandomTest"]
+         "T6_ResetMidTrafficTest", "T9_MappingAliasTest", "T10_RandomTest"]
 MUTANTS = [
     ("BUG_ARB_NO_ROTATE",  "4x4",     "Arbiter pointer never moves (fixed priority, starvation)"),
     ("BUG_ARB_SKIP",       "4x4",     "Arbiter pointer skips the winner's neighbour (subtle unfairness)"),
@@ -28,6 +28,8 @@ MUTANTS = [
     ("BUG_READY_NO_STALL", "4x4",     "Request accepted while previous response is stalled"),
     ("BUG_MAP_ALIAS",      "4x4_xor", "XOR mapping drops a row bit, two addresses alias"),
     ("BUG_PERF_CONFLICT",  "4x4",     "Conflict counter only watches bank 0"),
+    ("BUG_PERF_STALL",     "4x4",     "Stall counter also counts responses taken in the same cycle"),
+    ("BUG_ACCEPT_IN_RESET", "4x4",    "Requests can be accepted while reset is asserted"),
 ]
 PAT = re.compile(r"\b(CHK_[A-Z]+|AST_[A-Z_]+)\b")
 

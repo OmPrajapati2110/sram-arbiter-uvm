@@ -1,8 +1,8 @@
 # Regression summary (full)
 
 * Simulations: **1520**, passed **1520**, failed **0**
-* Wall time: 6.1 min with 4 workers
-* Simulator: Verilator 5.040 + cocotb + pyuvm, SVA enabled (`--assert`)
+* Wall time: 4.4 min with 4 workers
+* Simulator: Verilator 5.054 + cocotb + pyuvm, SVA enabled (`--assert`)
 
 | Config | Runs | Pass | Fail | Functional coverage |
 |---|---|---|---|---|

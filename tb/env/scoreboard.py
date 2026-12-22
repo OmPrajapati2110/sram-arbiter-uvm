@@ -6,7 +6,7 @@ Every cycle it checks:
   CHK_SPUR    no response without an accepted request
   CHK_LAT     an accepted request shows resp_valid in the next cycle
   CHK_STABLE  resp_rdata holds while resp_valid && !resp_ready
-  CHK_PERF    perf_accepts / perf_conflict_cycles match the model's counts
+  CHK_PERF    perf_accepts / perf_conflict_cycles / perf_resp_stall_cycles match the model's counts
   CHK_DRAIN   nothing is left outstanding at end of test
 """
 from collections import deque
@@ -29,9 +29,10 @@ class Scoreboard(uvm_subscriber):
         self.errors = []
         self.stats = dict(accepts=0, reads=0, writes=0, checked_reads=0,
                           unknown_reads=0, responses=0, conflict_cycles=0,
-                          arb_checks=0, resets=0)
+                          stall_cycles=0, arb_checks=0, resets=0)
         self._perf_accepts = 0
         self._perf_conflicts = 0
+        self._perf_stalls = 0
 
     # -------------------------------------------------------------- helpers
     def err(self, chk, msg):
@@ -46,6 +47,7 @@ class Scoreboard(uvm_subscriber):
             a.reset()
         self._perf_accepts = 0
         self._perf_conflicts = 0
+        self._perf_stalls = 0
 
     # ---------------------------------------------------------------- write
     def write(self, s):
@@ -68,6 +70,10 @@ class Scoreboard(uvm_subscriber):
         if s.perf_conflict_cycles != self._perf_conflicts:
             self.err("CHK_PERF", f"cycle {s.cycle}: perf_conflict_cycles={s.perf_conflict_cycles} model={self._perf_conflicts}")
             self._perf_conflicts = s.perf_conflict_cycles
+        if s.perf_resp_stall_cycles != self._perf_stalls:
+            self.err("CHK_PERF", f"cycle {s.cycle}: perf_resp_stall_cycles={s.perf_resp_stall_cycles} "
+                     f"model={self._perf_stalls}")
+            self._perf_stalls = s.perf_resp_stall_cycles
 
         # 2) responses: stability, latency, data
         for i in range(n):
@@ -90,6 +96,9 @@ class Scoreboard(uvm_subscriber):
                              f"expected=0x{exp:x} (accepted cycle {acc_cyc})")
                 elif is_rd:
                     self.stats["checked_reads"] += 1
+        if any(s.resp_valid[i] and not s.resp_ready[i] for i in range(n)):
+            self._perf_stalls += 1                    # counted at the next edge, like the RTL
+            self.stats["stall_cycles"] += 1
 
         # 3) arbitration prediction
         eligible = [s.req_valid[i] and (not s.resp_valid[i] or s.resp_ready[i]) for i in range(n)]
@@ -141,5 +150,6 @@ class Scoreboard(uvm_subscriber):
             f"Scoreboard: accepts={st['accepts']} (rd={st['reads']} wr={st['writes']}) "
             f"responses={st['responses']} checked_reads={st['checked_reads']} "
             f"unknown_reads={st['unknown_reads']} conflict_cycles={st['conflict_cycles']} "
+            f"stall_cycles={st['stall_cycles']} "
             f"arb_checks={st['arb_checks']} resets={st['resets']} ERRORS={len(self.errors)}",
         ]

@@ -12,16 +12,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: YosysHQ/setup-oss-cad-suite@v3   # Verilator, Yosys, SymbiYosys, solvers
+        with:
+          version: "2026-12-19"                # pinned, so a nightly tool build can't change results unnoticed
+          github-token: ${{ secrets.GITHUB_TOKEN }}   # the unauthenticated API hit its rate limit on Dec 17
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
+      - name: Tool versions
+        run: |
+          verilator --version
+          yosys -V
+          z3 --version
+          pip list 2>/dev/null | grep -E -i "^(cocotb|pyuvm) "
       - name: Lint
         run: make lint
       - name: Smoke regression
         run: make smoke J=4
       - name: Mutation testing (every injected bug must be caught)
         run: make mutate
-      - name: Formal (arbiter proofs + mutant)
+      - name: Formal (arbiter proofs + 3 mutants)
         run: make formal
       - uses: actions/upload-artifact@v4
         if: always()
@@ -39,9 +48,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: YosysHQ/setup-oss-cad-suite@v3
+        with:
+          version: "2026-12-19"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
+      - name: Tool versions
+        run: |
+          verilator --version
+          pip list 2>/dev/null | grep -E -i "^(cocotb|pyuvm) "
       - name: Full regression
         run: make regress SEEDS=100 J=4
       - name: Code coverage

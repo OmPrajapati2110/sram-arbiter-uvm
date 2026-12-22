@@ -18,7 +18,7 @@
 
 ## Failures
 
-* `python3 scripts/sim.py --cfg 3x2 --test T5_FairnessTest --seed 1`  (log: /home/user/banked-scratchpad/results/regression/full/runs/3x2__T5_FairnessTest__1/sim.log)
+* `python3 scripts/sim.py --cfg 3x2 --test T5_FairnessTest --seed 1`  (log: results/regression/full/runs/3x2__T5_FairnessTest__1/sim.log)
 
 ## Functional coverage by configuration
 

@@ -119,13 +119,14 @@ def main():
         pct = cov[c]["percent"] if cov[c] else 0.0
         lines.append(f"| {c} | {len(rs)} | {len(rs) - nf} | {nf} | {pct:.1f}% |")
     lines += ["", "## Failures", ""]
-    lines += [f"* `{r['repro']}`  (log: {r['out']}/sim.log)" for r in fails] or ["None."]
+    lines += [f"* `{r['repro']}`  (log: {Path(r['out']).relative_to(ROOT)}/sim.log)" for r in fails] or ["None."]
     lines += ["", "## Functional coverage by configuration", ""]
     for c in sorted(by_cfg):
         lines += render_cov_md(c, cov[c])
     (tier_dir / "summary.md").write_text("\n".join(lines) + "\n")
+    portable = [dict(r, out=str(Path(r["out"]).relative_to(ROOT))) for r in results]   # no local paths
     (tier_dir / "summary.json").write_text(json.dumps(
-        dict(results=results, coverage={c: v["percent"] if v else 0 for c, v in cov.items()}), indent=1))
+        dict(results=portable, coverage={c: v["percent"] if v else 0 for c, v in cov.items()}), indent=1))
     (tier_dir / "failures.txt").write_text("\n".join(r["repro"] for r in fails) + "\n")
     print("\n".join(lines[:12 + len(by_cfg)]))
     print(f"[regress] report: {tier_dir / 'summary.md'}")

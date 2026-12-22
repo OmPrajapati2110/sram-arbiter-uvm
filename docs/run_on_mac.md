@@ -13,7 +13,8 @@
    Homebrew alternative: `brew install verilator yosys` (check the Verilator version).
 2. Python environment:
    ```bash
-   cd ~/banked-scratchpad
+   git clone https://github.com/OmPrajapati2110/sram-arbiter-uvm.git ~/sram-arbiter-uvm
+   cd ~/sram-arbiter-uvm
    python3 -m venv .venv && source .venv/bin/activate
    pip install -r requirements.txt
    ```
@@ -29,5 +30,6 @@
 4. Waveforms: open the `.fst` in Surfer (https://surfer-project.org) or GTKWave.
 5. In every new terminal: `source ~/oss-cad-suite/environment && source .venv/bin/activate`.
 
-Note: this flow was verified on Linux (Verilator 5.040, cocotb 2.1.0, pyuvm 5.0.0).
-It has not been run on macOS yet; if a step fails, copy the error into the project chat.
+Note: this flow was verified on Linux (Verilator 5.040 and 5.054, cocotb 2.1.0, pyuvm 5.0.0).
+It has not been run on macOS yet. If a step fails, please open an issue at
+https://github.com/OmPrajapati2110/sram-arbiter-uvm/issues with the command and the error.
